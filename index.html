@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10151d">
+  <meta name="description" content="مدرب جري يعمل دون اتصال للخطط والوتيرة وتتبع GPS.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>COUREUR — مدرب الجري</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">C</span><div><strong>COUREUR</strong><small>RUN SMART. RUN YOUR WAY.</small></div></div>
+    <span id="net-status" class="status-pill">جارٍ فحص الاتصال</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">YOUR PERSONAL RUNNING COACH</p>
+      <h1>كل خطوة لها <em>إيقاعها.</em></h1>
+      <p class="sub">خطّط لسباقك، تابع وتيرتك، واحتفظ بتمرينك على هاتفك — حتى عندما ينقطع الإنترنت.</p>
+    </section>
+
+    <section class="panel setup-panel" id="setup">
+      <div class="section-head"><div><span class="step">01</span><h2>خطّة الجري</h2></div><span class="muted">ابدأ بهدف واضح</span></div>
+      <div class="form-grid">
+        <label>المسافة <span class="unit">كم</span><input id="distance" type="number" min="0.2" max="200" step="0.1" value="5"></label>
+        <label>الوقت المستهدف <span class="unit">س:د:ث</span><input id="target-time" type="text" inputmode="numeric" value="00:30:00" placeholder="00:30:00"></label>
+        <label>استراتيجية الوتيرة
+          <select id="strategy"><option value="even">وتيرة منتظمة</option><option value="negative">نهاية أسرع تدريجياً</option></select>
+        </label>
+        <label>تكرار التنبيه
+          <select id="cue-every"><option value="1">كل كيلومتر</option><option value="0.5">كل نصف كيلومتر</option></select>
+        </label>
+      </div>
+      <div class="plan-preview" id="plan-preview">
+        <div><small>الوتيرة المستهدفة</small><strong id="target-pace">6:00 <small>/ كم</small></strong></div>
+        <div><small>المدة</small><strong id="target-duration">30:00</strong></div>
+        <div><small>المسافة</small><strong id="target-distance">5.0 كم</strong></div>
+      </div>
+      <button class="button button-secondary" id="make-plan">تحديث الخطة</button>
+    </section>
+
+    <section class="panel run-panel">
+      <div class="section-head"><div><span class="step">02</span><h2>جلسة الجري</h2></div><span id="gps-status" class="muted">GPS غير نشط</span></div>
+      <div class="metrics">
+        <div class="metric metric-main"><small>المسافة</small><strong id="m-distance">0.00</strong><span>كم</span></div>
+        <div class="metric"><small>الوقت</small><strong id="m-time">00:00</strong></div>
+        <div class="metric"><small>الوتيرة الحالية</small><strong id="m-pace">—</strong><span>دقيقة/كم</span></div>
+        <div class="metric"><small>الوتيرة المستهدفة</small><strong id="m-target">6:00</strong><span>دقيقة/كم</span></div>
+      </div>
+      <div class="progress-track"><div id="progress-fill"></div></div>
+      <div class="progress-caption"><span id="progress-label">جاهز للانطلاق</span><span id="progress-percent">0%</span></div>
+      <div class="run-actions">
+        <button class="button button-primary" id="start">ابدأ الجري</button>
+        <button class="button button-secondary" id="pause" disabled>إيقاف مؤقت</button>
+        <button class="button button-quiet" id="finish" disabled>إنهاء وحفظ</button>
+      </div>
+      <p class="notice" id="gps-note">يتطلب GPS إذن الموقع واتصالاً آمناً HTTPS. يعمل التتبع في هذه النسخة عندما تكون الصفحة نشطة؛ لا نضمن استمرار GPS بعد قفل الشاشة.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div><span class="step">03</span><h2>المسار</h2></div><span class="muted">مسار GPS محلي</span></div>
+      <div class="route-wrap"><canvas id="route" width="900" height="330" aria-label="رسم مسار الجري"></canvas><div id="route-empty">سيظهر مسارك هنا بعد التقاط أولى نقاط GPS.</div></div>
+      <div class="splits-head"><h3>تقسيمات الكيلومترات</h3><span class="muted" id="split-count">0 تقسيمات</span></div>
+      <div id="splits" class="splits-empty">لم تُسجّل تقسيمات بعد.</div>
+    </section>
+
+    <section class="panel audio-panel">
+      <div class="section-head"><div><span class="step">04</span><h2>المدرب الصوتي</h2></div><span class="human-tag">إعدادك: HUMAN</span></div>
+      <div class="audio-row"><div><strong>توجيهات صوتية</strong><small>تستخدم هذه النسخة صوت النظام المتاح على iPhone؛ التسجيلات البشرية الاحترافية ستضاف لاحقاً.</small></div><label class="switch"><input type="checkbox" id="voice-enabled" checked><span></span></label></div>
+      <div class="audio-row"><div><strong>الموسيقى مسموحة</strong><small>لن نوقف الموسيقى عمداً؛ مزج الصوت يعتمد على iOS والتطبيقات الأخرى.</small></div><span class="on-label">مسموح</span></div>
+      <div class="audio-row"><div><strong>Balanced</strong><small>نقلّل التنبيهات غير الضرورية لتخفيف التداخل الصوتي.</small></div><span class="on-label">مفعّل</span></div>
+      <button class="button button-secondary" id="test-voice">اختبار الصوت</button>
+    </section>
+
+    <section class="panel history-panel">
+      <div class="section-head"><div><span class="step">05</span><h2>سجل التمارين</h2></div><span class="muted">محفوظ على هذا الهاتف</span></div>
+      <div id="history"><p class="muted">لا توجد تمارين محفوظة بعد.</p></div>
+    </section>
+  </main>
+
+  <footer><strong>COUREUR</strong><span>نسخة أولية تجريبية · Offline-first</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
