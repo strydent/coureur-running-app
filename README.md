@@ -36,3 +36,8 @@
 
 ## الخصوصية
 تُخزّن بيانات الجلسات محلياً في المتصفح على الجهاز. لا يرسل هذا النموذج إحداثياتك إلى خادم. حذف بيانات الموقع/المتصفح قد يحذف سجل التمارين.
+
+## Languages
+The interface supports English, French and Arabic. On first launch it detects the device language when it is supported; otherwise it defaults to English. Users can change the language at any time using the selector in the top bar. Arabic switches the page to right-to-left layout. The selected language is stored locally on the device.
+
+Voice prompts use the device's speech synthesis voice with a language tag for the selected language. This is still system-generated speech, not the planned professional human voice recordings.
